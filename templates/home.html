@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block 'css' %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock  %}
+{% block 'title' %}home{% endblock  %}
+{% block 'body' %}
+
+<nav class="navbar navbar-expand-lg  shadow-sm py-3">
+    <div class="container">
+        <!-- User Info -->
+        <div class="d-flex align-items-center">
+            <!-- Profile Image -->
+            {%if user.profile.image%}
+                <img src="{{user.profile.image.url}}" class="rounded-circle me-3" width="50" height="50" alt="Profile Picture">
+            {% else %}
+                <img src="" class="rounded-circle me-3" width="50" height="50" alt="Profile Picture">
+            {% endif %}
+            <!-- Name -->
+            <span class="fw-semibold">{{ user.first_name }} {{ user.last_name }}</span>
+        </div>
+
+        <!-- Logout Button -->
+        <div class="ms-auto">
+            <a href="{% url 'logout' %}" class="btn btn-outline-primary btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+<div class="container-fluid">
+    <!-- About Section -->
+    <h4>About</h4>
+    <h3>Email:{{user.email}}</h3>
+    {%if user.profile%}
+        <h3>Mobile:{{user.profile.mobile_no}}</h3>
+         <h3>Address:{{user.profile.address}}</h3>   
+    {% endif %}
+    
+    <p class="about">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis neque consectetur eum architecto temporibus sunt tenetur, modi, voluptas laudantium voluptate cum recusandae voluptatem natus impedit, amet at quo eligendi enim. Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum aut dolores reiciendis omnis eos soluta porro a accusamus? Magni voluptate, doloremque possimus eos numquam incidunt odio quaerat molestias quo. Laborum Lorem Lorem ipsum dolor sit amet, consectetur adipisicing elit. Debitis impedit non molestias similique, voluptatem ipsa ullam provident dolor nisi eum, totam cupiditate. Laborum repellat, nulla quos fuga amet sunt? Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque tempore impedit voluptatem explicabo eligendi nihil totam, necessitatibus ratione ex voluptates reprehenderit quasi, qui libero? Consequuntur laudantium veritatis quibusdam? Consectetur, quae. Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum iusto, porro nisi nihil vero cumque magnam, quaerat incidunt totam dignissimos hic commodi vitae eligendi consectetur ad iure dolorem dolorum temporibus. emit abbr Lorem, ipsum dolor sit amet consectetur adipisicing elit. Numquam autem ratione, accusantium, officia laudantium necessitatibus ad ex ipsum quos quaerat vel illo laboriosam expedita eos, ullam nemo adipisci maxime magnam.
+    </p>
+
+    <a href={% url "update" %} class="btn btn-outline-primary mt-3">Edit Profile</a>
+</div>
+{% endblock %}

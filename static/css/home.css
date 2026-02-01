@@ -1,0 +1,126 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #8a91a0, #8099da);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/*  Navbar  */
+.navbar {
+    width: 100%;
+    background-color: #3b587c;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* Navbar Left: Profile Image + Name */
+.navbar .d-flex.align-items-center {
+    gap: 10px;
+}
+
+.navbar img {
+    object-fit: cover;
+    border: 2px solid #c072dd;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.navbar span {
+    font-size: 30px;
+    font-weight: 600;
+    color: #fafafe;
+}
+
+/* Logout Button */
+.navbar .btn-outline-primary {
+    border-radius: 8px;
+    border-color: #513edb;
+    color: #e3e0ea;
+    padding: 5px 15px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-outline-primary:hover {
+    background-color: #285e9f;
+    color: #e3e0ea;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Profile Card / About Section  */
+.container-fluid {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h4 {
+    font-size: 40px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #723ac1;
+}
+
+h3{
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #583986;
+}
+
+.about {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #351b3b;
+    margin-bottom: 25px;
+    text-align: justify;
+}
+
+/* Edit Profile Button */
+.btn-outline-primary.mt-3 {
+    border-radius: 8px;
+    border-color:  #062a56;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    color: #351b3b;
+}
+
+.btn-outline-primary.mt-3:hover {
+    background-color: #062a56;
+    color: #d2cece;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/*  Responsive */
+@media (max-width: 768px) {
+    .navbar .d-flex.align-items-center {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navbar .ms-auto {
+        margin-top: 10px;
+        
+    }
+
+    .container-fluid {
+        padding: 20px;
+        margin: 20px 10px;
+    }
+
+    h3{
+        font-size: 15px;
+    }
+}

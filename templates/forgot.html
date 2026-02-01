@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block 'css' %}<link rel="stylesheet" href="{% static 'css/style.css' %}">{% endblock  %}
+{% block 'title' %}Login{% endblock %}
+{% block 'body' %}
+
+    <div class="card">
+        <h2>Forgot Password</h2>
+        <h4>Set new password</h4>
+        {% for message in messages%}
+            <div class="alert alert-danger">
+                <strong>{{message}}</strong>
+            </div>
+        {% endfor %}
+        <form id="forgotpasswordform" action="" method="POST">
+            {% csrf_token %}
+            <label for="username">Username</label>
+            <input type="text" placeholder="username" name="username" id="username">
+            <span class="error" id="usernameerror"></span>
+
+            <label for="password">New Password:</label>
+            <input type="password" placeholder="Password" name="password" id="password">
+            <span class="error" id="pass1error"></span>
+
+            <label for="password2">confirm new Password:</label>
+            <input type="password" placeholder="Password" name="password" id="password2">
+            <span class="error" id="pass2error"></span>
+
+            <button type="submit" class="main-btn">Save</button>
+        </form>
+    </div>
+{% endblock %}
+{% block 'script' %}<script src="{% static 'js/forgot.js' %}"></script>{% endblock %} 

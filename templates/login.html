@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block 'css' %}<link rel="stylesheet" href="{% static 'css/style.css' %}">{% endblock  %}
+{% block 'title' %}Login{% endblock %}
+{% block 'body' %}
+
+    <div class="card">
+        <h2>Login</h2>
+        {% for message in messages%}
+            <div class="alert alert-danger">
+                <strong>{{message}}</strong>
+            </div>
+        {% endfor %}
+        <form id="loginform" action="" method="POST">
+            {% csrf_token %}
+            <input type="text" placeholder="username" name="username" id="username">
+            <span class="error" id="usernameerror"></span>
+            <div class="password-wrap">
+                <input type="password" placeholder="Password" name="password" id="password">
+                <span class="error" id="passworderror"></span>
+            </div>
+            <a href="{% url 'forgotpassword' %}" class="forgot">Forgot password?</a>
+            <button type="submit" class="main-btn">Login</button>
+            <p class="link-msg">Don't have an account? <a href="{% url 'signup' %}">Signup</a></p>
+        </form>
+    </div>
+{% endblock %}
+{% block 'script' %}<script src="{% static 'js/login.js' %}"></script>{% endblock %} 

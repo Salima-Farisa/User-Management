@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block 'css' %}<link rel="stylesheet" href="{% static 'css/admin_edit.css' %}">{% endblock  %}
+{% block 'body' %}
+
+<div class="container-fluid text-dark card-edit">
+    <h2>Edit Profile</h2>
+    <form id="editform" action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="image">Profile:</label>
+        <input type="file" name="image" id="image">
+
+        <label for="fname">First Name:</label>
+        <input type="text" placeholder="First name" name="fname" id="fname" value={{user.first_name}}>
+
+        <label for="lname">Last Name:</label>
+        <input type="text" placeholder="Last name" name="lname" id="lname" value={{user.last_name}}>
+
+        <label for="email">Email:</label>
+        <input type="email" placeholder="enter your email" name="email" id="email" value={{user.email}}>
+
+        <label for="mobile">Mobile No:</label>
+        <input type="tel" name="mobile" id="mobile" value={{user.profile.mobile_no}}>
+
+        <label for="address">Address :</label>
+        <textarea name="address" rows="5" cols="50">{{user.profile.address}}</textarea>
+        <div class="button-div">
+            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

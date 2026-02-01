@@ -1,0 +1,80 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #579aa3, #1b949f);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Admin edit form*/
+.card-edit{
+    max-width: 900px;
+    background-color: #8dabaf;
+}
+
+.card-edit h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #272626;
+}
+
+/* Labels */
+.card-edit label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #201f1f;
+}
+
+/* Inputs and textarea */
+.card-edit input[type="text"],
+.card-edit input[type="email"],
+.card-edit input[type="tel"],
+.card-edit input[type="file"],
+.card-edit textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #dad3d3;
+    border-radius: 8px;
+    background-color: #c5c1c1;
+    color: #111111;
+}
+
+/* Button styling */
+.card-edit .button-div{
+    display: flex;
+    justify-content: center;
+}
+
+.card-edit button {
+    max-width: 500px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: #007bff; /* Bootstrap primary blue */
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.card-edit button:hover {
+    background-color: #0056b3;
+}
+
+/* Optional: make the file input text visible */
+input[type="file"]::file-selector-button {
+    background-color: #444;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}

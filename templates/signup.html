@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static%}
+{% block 'css' %}<link rel="stylesheet" href="{% static 'css/style.css' %}">{% endblock  %}
+{% block 'title' %}SignUp{% endblock %}
+{% block 'body' %}
+
+<div class="card Signup">
+    <h2>Signup</h2> 
+    {% for message in messages%}
+    <div class="alert alert-danger">
+        <strong>{{message}}</strong>
+    </div>
+    {% endfor %}       
+    <form id="signupForm" action="" method="POST">
+        {% csrf_token %}
+        <label for="fname">First name:</label>
+        <input type="text" placeholder="First name" id="fname" name="fname">
+        <span class="error"></span>
+        
+        <label for="lname">Last name:</label>
+        <input type="text" placeholder="Last name" id="lname" name="lname">
+        <span class="error"></span>
+        
+        <label for="email">Email:</label>
+        <input type="email" placeholder="Email" id="email" name="email">
+        <span class="error"></span>
+        
+        <label for="username">Username:</label>
+        <input type="text" placeholder="Username" id="username" name="username">
+        <span class="error"></span>
+         
+        <label for="password1">Password:</label>
+        <input type="password" placeholder="Create password" id="password1" name="password">
+        <span class="error" id="pass1Error"></span>
+        
+        <label for="password2">Confirm Password:</label>
+        <input type="password" placeholder="Confirm password" id="password2">
+        <span class="error" id="pass2Error"></span>
+        
+        <button type="submit" class="main-btn">Signup</button>
+    </form>
+    <p class="link-msg">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+ 
+</div>
+
+
+
+{% endblock %}
+ {% block 'script' %}<script src="{% static 'js/signup.js' %}"></script>{% endblock %} 
+

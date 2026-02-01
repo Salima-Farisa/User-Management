@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #353535, #1f2125);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.view-btn {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.view-btn:hover {
+    background-color: #17a2b8;  /* Bootstrap info color */
+    color: #fff;
+    text-decoration: none;
+}
+
+table thead th {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none; 
+    color: white;
+}
+
+.edit-btn {
+    background: #e08b14;   
+    margin-right: 6px;
+}
+
+.edit-btn:hover {
+    background: #b45309;
+}
+
+.delete-btn {
+    background: #d22a2a;   /* red */
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.searchbox form{
+    display: flex;              /* flex container */
+    align-items: center;        /* vertically center input & icon */
+    padding: 2px;
+    margin-bottom: 5px;
+    border: 1px solid #dad3d3;
+    border-radius: 8px;
+    background-color: #c5c1c1;
+    color: #111111;
+}
+
+.searchbox input {
+    flex: 1;                    /* take all remaining space */
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #111111;
+    font-size: 14px;
+}
+
+.searchbox i {
+    color: #111111;
+    font-size: 12px;
+    margin-left: 8px;           /* spacing from text */
+    cursor: pointer;
+}
+
+
+/*add user form*/
+.modal-content {
+    max-width: 1000px;
+    display:  flex;
+    background-color: #8dabaf;
+    justify-content: center;
+    
+}
+
+#adduserform {
+    width: 90%;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #201f1f;          
+    font-size: 14px;        
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    display: block;
+    padding: 10px;
+    margin-bottom: 5px;
+    border: 1px solid #dad3d3;
+    border-radius: 8px;
+    background-color: #c5c1c1;
+    color: #111111;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: #989595;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.error {
+    color: #951919;
+    font-size: 0.9em;
+    display: block;
+    margin-top: 2px;
+}

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load static %}
+{% block 'css' %}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock  %}
+{% block 'title' %}Admin{% endblock  %}
+
+{% block 'body' %}
+<div class="container-fluid d-flex justify-content-between">
+    <div>
+        <h3 class="text-white">Admin</h3>
+    </div>
+    <!-- Logout Button -->
+    <div class="ms-auto">
+        <a href="{% url 'logout' %}" class="btn btn-primary btn-sm">Logout</a>
+    </div>
+</div>
+
+<div class="container d-flex justify-content-start mb-3">
+    <div>
+        <h4 class="text-white">Users List:</h4>
+    </div>
+    <div class="ms-5">
+        <button type="button" class="btn btn-light text-dark" data-bs-toggle="modal" data-bs-target="#adduser"> + User</button>
+    </div>
+    <div class="ms-5 searchbox">
+        <form action="{% url "admin" %}" method="GET">
+            <input type="text" name="search" placeholder="search..." value="{{ searchvalue }}">
+            <button type="submit" style="background:none;border:none;"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="adduser" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="adduser">Add User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            {% for message in messages%}
+                <div class="alert alert-danger">
+                    <strong>{{message}}</strong>
+                </div>
+            {% endfor %}
+            <form method="POST" action="{% url "adduser" %}" id="adduserform" enctype="multipart/form-data" class="mx-auto">
+                {% csrf_token %}
+                <label for="image" class="fs-4 mt-2">Profile:</label>
+                <input type="file" name="image" id="image">
+
+                <label for="fname">First Name:</label>
+                <input type="text" placeholder="First name" name="fname" id="fname">
+                <span class="error"></span>
+
+                <label for="lname">Last Name:</label>
+                <input type="text" placeholder="Last name" name="lname" id="lname">
+                <span class="error"></span>
+
+                <label for="username">Username:</label>
+                <input type="text" placeholder="username" name="username" id="username">
+                <span class="error"></span>
+
+                <label for="pass1">Password:</label>
+                <input type="Password" name="password" id="pass1" >
+                <span class="error" id="pass1error"></span>
+
+                <label for="pass2">Confirm Password:</label>
+                <input type="Password" id="pass2">
+                <span class="error" id="passworderror"></span>
+
+                <label for="email">Email:</label>
+                <input type="email" placeholder="enter your email" name="email" id="email">
+                <span class="error"></span>
+
+                <label for="mobile">Mobile No:</label>
+                <input type="tel" name="mobile" id="mobile">
+                <span class="error"></span>
+
+                <label for="address">Address :</label>
+                <textarea name="address" rows="5" cols="50" id="address"></textarea>
+                <span class="error"></span>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success mx-auto">Save</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid bg-dark text-white">
+    <table class="table table-dark table-striped table-responsive-md table-hover">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>First name</th>
+                <th>Last name</th>
+                <th>Email</th>
+                <th>Detais</th>
+                <th>Action</th>
+                <th>Active</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in users %}
+            <tr>
+                <td>{{i.username}}</td>
+                <td>{{i.first_name}}</td>
+                <td>{{i.last_name}}</td>
+                <td>{{i.email}}</td>
+                <td>
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#userModal{{ i.id }}">
+                        <i class="fa-solid fa-eye"></i> View Details
+                    </button>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="userModal{{ i.id }}" tabindex="-1" aria-labelledby="userModalLabel{{ i.id }}" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content text-dark">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="userModalLabel{{ i.id }}">User Details: {{ i.username }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    {% if i.profile.image %}
+                                        <img src="{{i.profile.image.url}}" class="rounded-circle me-3" width="50" height="50" alt="Profile Picture">
+                                    {% endif %}
+                                    <p><strong>First Name:</strong> {{ i.first_name }}</p>
+                                    <p><strong>Last Name:</strong> {{ i.last_name }}</p>
+                                    <p><strong>Email:</strong> {{ i.email }}</p>
+                                    <p><strong>Address:</strong> {{ i.profile.address }}</p>
+                                    <p><strong>Mobile No:</strong> {{ i.profile.mobile_no}}</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <a href="{% url 'edit' i.id %}" class="btn edit-btn">Edit</a>
+                    <a href="{% url 'delete' i.id%}" onclick="return confirm('Delete this user?');" class="btn delete-btn">Delete</a>
+                </td>
+                <td>
+                    {% if i.is_active %}
+                        <a href="{% url 'block' i.id %}" class="btn block-btn btn-secondary">Block</a>
+                    {% else %}
+                        <p class="text-secondary">Not Active</p>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+{% block 'script' %}<script src="{% static 'js/adduser.js' %}"></script>{% endblock %}
